@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  - job_name: 'catbot2'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['catbot:8080', 'host.docker.internal:8080']

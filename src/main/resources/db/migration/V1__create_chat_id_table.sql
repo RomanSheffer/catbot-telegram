@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS chat_id_table
+(
+    serial_id BIGSERIAL PRIMARY KEY,
+    chat_id BIGINT NOT NULL UNIQUE
+);

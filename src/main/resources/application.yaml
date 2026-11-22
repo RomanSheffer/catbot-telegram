@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: catbot2
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/catbot_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123free}
+    driver-class-name: org.postgresql.Driver
+
+    jpa:
+      hibernate:
+        ddl-auto: validate
+      show-sql: false
+
+    flyway:
+      enabled: true
+      locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+  bot:
+    token: ${BOT_TOKEN}
+
+  server:
+    port: 8080
