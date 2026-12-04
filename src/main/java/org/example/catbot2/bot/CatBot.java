@@ -30,10 +30,15 @@ public class CatBot implements LongPollingSingleThreadUpdateConsumer {
 
         Long chatId = update.getMessage().getChatId();
         String text = update.getMessage().getText();
-        String answer = "";
+        String answer ;
 
         if(botService.isWaitingForReview(chatId)){
             answer = botService.saveReview(chatId, text);
+            telegramSenderService.sendMessage(chatId,answer);
+            return;
+        }
+        if(botService.isWaitingForProjectReview(chatId)){
+            answer = botService.saveProjectReview(chatId, text);
             telegramSenderService.sendMessage(chatId,answer);
             return;
         }
@@ -46,6 +51,8 @@ public class CatBot implements LongPollingSingleThreadUpdateConsumer {
             case "об авторе" -> answer = "Роман Шеффер и забавный проект котячного переводчика ";
 
             case "перевести" -> answer = "отправь мне текст и я пришлю перевод :)";
+
+            case "отзыв о др проектах" ->answer = botService.startProjectsReviewMode(chatId);
 
             default -> {
 

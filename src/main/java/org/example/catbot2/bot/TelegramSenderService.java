@@ -25,6 +25,7 @@ public class TelegramSenderService {
         row.add("перевести");
         KeyboardRow row1 = new KeyboardRow();
         row1.add("об авторе");
+        row1.add("отзыв о др проектах");
 
         ReplyKeyboardMarkup keyboard = ReplyKeyboardMarkup.builder()
                 .keyboard(List.of(row,row1))

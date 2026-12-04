@@ -6,13 +6,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
 @Table(name = "chat_id_table")
-public class ChatIdEntity {
+public class ChatIdEntity implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,5 +28,8 @@ public class ChatIdEntity {
 
     @Column(name = "review")
     private String review;
+
+    @OneToMany(mappedBy = "chatIdEntity")
+    private List<ReviewEntity> reviewEntityList = new ArrayList<>();
 
 }
