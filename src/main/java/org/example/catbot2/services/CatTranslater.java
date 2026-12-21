@@ -3,7 +3,6 @@ package org.example.catbot2.services;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.catbot2.repository.ChatIdRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -63,6 +62,11 @@ public class CatTranslater {
             Map.entry('7', "МяяуМяяуМяфМяф"),
             Map.entry('8', "МяяуМяяуМяяуМяф"),
             Map.entry('9', "МяяуМяяуМяяуМяяу"),
+
+            Map.entry('?', "Мямиу"),
+            Map.entry('!', "Мямииу"),
+            Map.entry(',', "Мямиииу"),
+            Map.entry('.', "Мямииииу"),
             // Разделитель слов
             Map.entry(' ', "*мур*")
     );
