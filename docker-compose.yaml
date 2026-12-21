@@ -29,6 +29,8 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/catbot_db
       DB_USERNAME: postgres
       DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      ADMIN_ID: ${ADMIN_ID}
+      SAY_TO_ALL: ${SAY_TO_ALL}
     ports:
       - "8080:8080"
 
