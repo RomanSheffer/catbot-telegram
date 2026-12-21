@@ -6,15 +6,13 @@ spring:
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:123free}
     driver-class-name: org.postgresql.Driver
-
-    jpa:
-      hibernate:
-        ddl-auto: validate
-      show-sql: false
-
-    flyway:
-      enabled: true
-      locations: classpath:db/migration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
 
 management:
   endpoints:
@@ -25,8 +23,11 @@ management:
     health:
       show-details: always
 
-  bot:
-    token: ${BOT_TOKEN}
+bot:
+  token: ${BOT_TOKEN}
 
-  server:
-    port: 8080
+adminId: ${ADMIN_ID}
+sayToAllCommand: ${SAY_TO_ALL:шеффер говорит}
+
+server:
+  port: 8080
